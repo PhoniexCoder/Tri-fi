@@ -38,12 +38,13 @@ ESP32-S3 nodes ──UDP──► Python backend ──WebSocket──► React 
 | Dashboard (React + Vite) | `ui/react-rescue/` | Port `3000`: status banner, readiness checklist, map, node health, confidence chart, event log; light/dark; works on tablets and phones |
 | Rescuer badge (ESP8266) | `firmware/rescuer_esp8266.ino` | Optional heartbeat / confirm button |
 | Provisioning | `firmware/esp32-csi-node/provision.py` | Per-node WiFi, target, role (anchor/receiver) |
-| Tools | `scripts/` | Rescuer flashing, UDP sniffer, mmWave bridge |
+| Tools | `scripts/` | Rescuer flashing, UDP sniffer, mmWave bridge, node simulator |
 | Tests | `tests/` | `python -m pytest tests -q` (host C compiler needed for firmware tests) |
 
 ### Known limitations (being fixed)
 
-- The backend's breathing filter suppresses the breathing band; one node is currently enough to report a detection.
+- One node is currently enough to report a detection.
+- The breathing detector's threshold was chosen in simulation and still needs calibrating on real hardware.
 - Positions shown are a weighted average of node locations, not true localisation.
 - Node UDP traffic and OTA (without a PSK) are unauthenticated; the dashboard WebSocket supports a token.
 
@@ -88,6 +89,15 @@ npm run dev
 ```
 
 Open `http://localhost:3000` (with a token: `http://localhost:3000/?token=<api_token>`). The dashboard connects to port 8002 on the same host (override with `VITE_WS_URL`), so a tablet on the kit network can open `http://<laptop-ip>:3000` directly.
+
+### No hardware? Simulate nodes
+
+```bash
+python scripts/simulate_nodes.py                 # 3 nodes to 127.0.0.1:4444; a breathing signal starts at 30 s
+python scripts/simulate_nodes.py --no-survivor   # empty room only
+```
+
+The simulated signal is a clean sine on every subcarrier. It exercises the data path and the dashboard; it says nothing about detection on real CSI.
 
 ### 4. Connect nodes (optional)
 

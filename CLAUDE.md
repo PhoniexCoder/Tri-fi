@@ -24,7 +24,7 @@ Status: early prototype heading toward a commercial demo; through-debris detecti
 | `trifi/features.py`, `trifi/legacy_rssi.py` | Breathing FFT / features; legacy RSSI detector (op modes 1–2) |
 | `ui/react-rescue/` | React + Vite dashboard (port 3000); `src/lib/useTrifiSocket.js` speaks the API |
 | `tests/` | pytest: protocol round-trip vs firmware C, firmware host tests, provisioning, pipeline, replay golden, API, live intake load |
-| `scripts/` | `flash_rescuer.py`, `udp_debug.py`, `mmwave_fusion_bridge.py` |
+| `scripts/` | `flash_rescuer.py`, `udp_debug.py`, `mmwave_fusion_bridge.py`, `simulate_nodes.py` (3 fake nodes over UDP, no hardware) |
 
 Models (`models/*.pth`) and `custom_dataset/` are **not in git**; they come from GitHub Releases.
 
