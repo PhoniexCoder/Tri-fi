@@ -1568,7 +1568,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 18.6,
+"br1": 0.0,
 "rescuer": false,
 "mode": 0
 },
@@ -1579,7 +1579,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 18.6,
+"br1": 0.0,
 "rescuer": false,
 "mode": 0
 },
@@ -1623,7 +1623,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 18.2,
+"br1": 0.0,
 "rescuer": false,
 "mode": 0
 },
@@ -1634,7 +1634,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 18.2,
+"br1": 0.0,
 "rescuer": false,
 "mode": 0
 },
@@ -1645,7 +1645,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.9,
+"br1": 0.0,
 "rescuer": false,
 "mode": 0
 },
@@ -1656,7 +1656,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.9,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1667,7 +1667,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.9,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1678,7 +1678,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1689,7 +1689,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1700,7 +1700,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1711,7 +1711,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1722,7 +1722,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1733,7 +1733,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.3,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1744,7 +1744,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 17.3,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1755,7 +1755,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.9,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1766,7 +1766,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.9,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1777,7 +1777,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.9,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1788,7 +1788,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1799,7 +1799,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1810,7 +1810,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1821,7 +1821,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1832,7 +1832,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1843,7 +1843,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1854,7 +1854,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.6,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1865,7 +1865,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1876,7 +1876,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1887,7 +1887,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 0.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1898,7 +1898,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 16.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1909,7 +1909,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 16.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1920,7 +1920,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 16.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1931,7 +1931,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 16.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1942,7 +1942,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.3,
+"br1": 16.0,
 "rescuer": true,
 "mode": 0
 },
@@ -1953,7 +1953,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 0
 },
@@ -1964,7 +1964,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 0
 },
@@ -1975,7 +1975,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 0
 },
@@ -1986,7 +1986,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -1997,7 +1997,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -2008,7 +2008,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -2019,7 +2019,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -2030,7 +2030,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -2041,7 +2041,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -2052,7 +2052,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -2063,7 +2063,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
@@ -2074,7 +2074,7 @@
 "status": "INSIDE",
 "n": 2,
 "survivors": 1,
-"br1": 16.0,
+"br1": 15.6,
 "rescuer": true,
 "mode": 2
 },
