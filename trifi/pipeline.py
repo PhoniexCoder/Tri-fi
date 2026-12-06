@@ -38,6 +38,9 @@ NOISE_GATE_RATIO = 1.01       # window std must exceed baseline by 1% to pass th
 GATE_OVERRIDE_CONF = 0.95     # model confidence that bypasses the gate
 BREATHING_WINDOW_S = 30.0      # seconds of CSI analysed for a breathing rhythm
 MIN_BREATHING_FRAMES = 30
+# A rhythm is shown only after every estimate has found it for this many seconds
+# of event time (3 estimates at 33 Hz). Noise peaks rarely survive that long.
+BREATHING_PERSIST_S = 2.5
 LINK_RATE_WINDOW_S = 2.0
 RESCUER_TIMEOUT_S = 5.0
 RESCUER_MESSAGES = {"RESCUER_ACTIVE", "RESCUE_CONFIRMED"}
@@ -66,6 +69,7 @@ class NodeState:
         self.ml_prob = 0.0
         self.detected = False
         self.breathing = {"detected": False, "bpm": 0.0, "band_power": 0.0}
+        self.breath_since: Optional[float] = None   # event time the current run of hits began
         self.motion = 0.0             # from on-chip vitals
         self.vitals_breathing = 0.0   # from on-chip vitals
         self.rssi = -95
@@ -197,7 +201,11 @@ class Pipeline:
 
     @staticmethod
     def _update_breathing(node: NodeState) -> None:
-        """Breathing estimate over the last BREATHING_WINDOW_S seconds (event time)."""
+        """Breathing estimate over the last BREATHING_WINDOW_S seconds (event time).
+
+        Reported only once consecutive estimates have agreed for BREATHING_PERSIST_S;
+        one estimate without a rhythm clears it.
+        """
         if len(node.breath) < MIN_BREATHING_FRAMES:
             return
         times = list(node.breath_t)
@@ -213,7 +221,11 @@ class Pipeline:
         except (ValueError, FloatingPointError, np.linalg.LinAlgError) as e:
             log.warning("Breathing estimate failed: %s", e)
             return
-        detected = bool(b["detected"])
+        if not b["detected"]:
+            node.breath_since = None
+        elif node.breath_since is None:
+            node.breath_since = end
+        detected = node.breath_since is not None and end - node.breath_since >= BREATHING_PERSIST_S
         node.breathing = {"detected": detected, "bpm": round(b["bpm"], 1) if detected else 0.0,
                           "band_power": round(b["band_power"], 4)}
 

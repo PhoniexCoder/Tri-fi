@@ -34,7 +34,8 @@ MIN_BREATHING_SECONDS = 15.0   # shortest buffer analysed (1.5 cycles at 6/min)
 ANALYSIS_RATE_HZ = 10.0        # signal is block-averaged down to about this rate
 ANALYSIS_BAND = (0.05, 2.0)    # Hz; spectrum range used for whitening and noise
 DRIFT_WINDOW_S = 10.0          # moving average removed as slow drift
-BREATHING_SNR_MIN = 12.0       # whitened peak / median noise; simulation-chosen
+DRIFT_GAIN_FLOOR = 0.1         # don't boost what the drift filter removed by more than 10x
+BREATHING_SNR_MIN = 20.0       # whitened peak / median noise; simulation-chosen
 
 FEATURE_NAMES = [
     # Statistical features (0-5)
@@ -86,15 +87,18 @@ def detect_breathing_fft(
 
     Steps: average the most variable quarter of subcarriers; downsample to
     ~10 Hz by block averaging; remove the linear trend and a 10 s moving
-    average (slow drift); Hann-window and FFT; whiten the spectrum with a
-    power-law fit over 0.05-2 Hz so 1/f drift can't pose as a peak. Breathing
+    average (slow drift); Hann-window and FFT; divide out the drift filter's
+    known gain ripple, then whiten with a power-law fit over 0.05-2 Hz so 1/f
+    drift can't pose as a peak. Breathing
     is reported when the strongest whitened peak in the breathing band is
     BREATHING_SNR_MIN times the median of the rest of the analysis range and
     is also the strongest peak outside the band (rules out body sway and
     other faster motion). Needs at least MIN_BREATHING_SECONDS of data.
 
-    The threshold was chosen in simulation (about 2% false alarms on
-    noise-only input, none on 0.6-1.5 Hz sway); calibrate it on the test rig.
+    The threshold was chosen in simulation, not on hardware: on synthetic
+    empty-room input (int8 CSI, 33 Hz) single estimates still exceed it about
+    0.04% of the time, so the pipeline also requires the rhythm to persist
+    (pipeline.BREATHING_PERSIST_S). Calibrate both on the test rig.
 
     Args:
         amplitudes: shape (n_subcarriers, n_timesteps)
@@ -138,10 +142,23 @@ def detect_breathing_fft(
     if not np.any(band) or np.count_nonzero(other) < 4 or np.sum(power[analysis]) < 1e-12:
         return _empty_breathing()
 
+    # Undo the drift filter's ripple: x minus a k-point moving average has gain
+    # |1 - D(f)|^2, with D the boxcar's Dirichlet response. Its sidelobes lift
+    # noise by up to ~50% near 8.5/min and ~20% near 21/min, which a smooth
+    # power-law fit can't remove, so noise peaks used to cluster there.
+    flat = power
+    if 1 < k < len(signal):
+        w = np.pi * freqs / fs
+        with np.errstate(invalid="ignore", divide="ignore"):
+            dirichlet = np.where(w > 0, np.sin(k * w) / (k * np.sin(w)), 1.0)
+        centre = (k - 1) / 2 - k // 2            # boxcar centre offset in samples (0 or -0.5)
+        gain = np.abs(1.0 - dirichlet * np.exp(2j * w * centre)) ** 2
+        flat = power / np.maximum(gain, DRIFT_GAIN_FLOOR)
+
     # Whiten: divide by a power-law fit so drift (1/f) doesn't dominate the band.
-    slope, offset = np.polyfit(np.log(freqs[analysis]), np.log(power[analysis] + 1e-20), 1)
+    slope, offset = np.polyfit(np.log(freqs[analysis]), np.log(flat[analysis] + 1e-20), 1)
     baseline = np.exp(offset + slope * np.log(np.maximum(freqs, 1e-3)))
-    white = power / baseline
+    white = flat / baseline
 
     band_white = np.where(band, white, 0.0)
     peak = int(np.argmax(band_white))
